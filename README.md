@@ -38,11 +38,21 @@ Stack: React 18 + TypeScript + Vite + React Router. Deployed on Vercel from GitH
       styles/app.css          app pages, navigation, cards, forms
     public/legacy-landing.html   copy of your original landing page, kept for reference
 
-## Status of each module
+## Status
 
-- Done: project structure, routing, navigation, route protection, mock login/signup, landing page, lead form, all page shells with working navigation.
-- Partly done: Learn (categories, search, lesson completion toggle in memory), Dashboard, Progress, Profile, Settings (saved in memory only), Daily Challenges (toggle in memory).
-- Not built yet: quiz questions and scoring, practice activities, saved progress, real authentication, database.
+- Done: routing, navigation, route protection, mock login, landing page, lead form.
+- Done: real progress tracking (completion, quizzes, practice, challenges, streak, achievements). Stored in localStorage per user.
+- Done: all 11 categories with topics, difficulty, time and progress.
+- Done: 5 full lessons (Home & Daily Skills) with quizzes, knowledge checks, practice and Mark as Completed.
+- Not done yet: lessons for the other 10 categories (50 more lessons are planned in the next batches).
+- Not done yet: database and real authentication.
+
+## How completion and scoring work
+
+- A quiz passes at 60%. "Mark as Completed" unlocks only after passing.
+- Life Skills Score = average of (lessons completed %, practice tasks done %, average best quiz score across all lessons).
+- A new user starts at 0 in every statistic.
+- Achievements unlock only when their requirement is met.
 
 ## Deploy
 

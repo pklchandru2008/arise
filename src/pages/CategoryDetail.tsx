@@ -1,17 +1,13 @@
-import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import ProgressBar from '../components/ProgressBar';
-import { categories, lessons as allLessons } from '../data/mockData';
+import { getCategory, getLessonsForCategory } from '../content';
+import { useProgress } from '../progress/ProgressContext';
 
 export default function CategoryDetail() {
   const { categoryId } = useParams();
-  const category = categories.find((c) => c.id === categoryId);
-
-  // Local completion state for the mock. Replaced by saved progress later.
-  const [done, setDone] = useState<Record<string, boolean>>(
-    () => Object.fromEntries(allLessons.map((l) => [l.id, l.completed])),
-  );
+  const category = getCategory(categoryId);
+  const { progress, stats } = useProgress();
 
   if (!category) {
     return (
@@ -23,40 +19,64 @@ export default function CategoryDetail() {
     );
   }
 
-  const lessons = allLessons.filter((l) => l.categoryId === category.id);
-  const completed = lessons.filter((l) => done[l.id]).length;
-  const percent = lessons.length ? Math.round((completed / lessons.length) * 100) : 0;
+  const lessons = getLessonsForCategory(category.id);
+  const categoryStats = stats.categoryProgress[category.id] ?? { total: 0, completed: 0, percent: 0 };
+  const firstIncomplete = lessons.find((l) => !progress.completedLessons.includes(l.id));
 
   return (
     <div className="container-narrow">
-      <p><Link to="/learn">← All categories</Link></p>
-      <PageHeader title={`${category.icon} ${category.title}`} subtitle={category.description} />
+      <p className="breadcrumb"><Link to="/learn">← All categories</Link></p>
+      <PageHeader
+        title={`${category.icon} ${category.title}`}
+        subtitle={category.description}
+        action={
+          firstIncomplete ? (
+            <Link to={`/learn/${category.id}/${firstIncomplete.id}`} className="btn btn-primary">
+              {categoryStats.completed > 0 ? 'Continue learning' : 'Start Learning'}
+            </Link>
+          ) : null
+        }
+      />
 
-      <div className="card" style={{ marginBottom: 24 }}>
-        <ProgressBar value={percent} label="Category progress" />
-        <p style={{ marginTop: 10 }}>{completed} of {lessons.length} lessons completed</p>
+      <div className="card category-summary">
+        <div className="category-meta">
+          <span className={`badge badge-${category.difficulty.toLowerCase()}`}>{category.difficulty}</span>
+          <span>~{category.estimatedMinutes} min</span>
+          <span>{lessons.length} lessons</span>
+        </div>
+        <ProgressBar value={categoryStats.percent} label="Category progress" />
+        <p className="muted-small">{categoryStats.completed} of {lessons.length} lessons completed</p>
       </div>
 
-      {lessons.length === 0 ? (
-        <div className="empty-state">Lessons for this category are coming soon.</div>
-      ) : (
-        <div className="form-stack">
-          {lessons.map((lesson) => (
-            <div key={lesson.id} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-              <div>
-                <h3>{lesson.title}</h3>
-                <p>{lesson.minutes} min</p>
+      <div className="section">
+        <h2>Topics</h2>
+        <div className="grid grid-2">
+          {category.topics.map((topic) => {
+            const topicLessons = lessons.filter((l) => l.topicId === topic.id);
+            return (
+              <div key={topic.id} className="card">
+                <h3>{topic.title}</h3>
+                <ul className="subtopic-list">
+                  {topic.subtopics.map((s) => <li key={s}>{s}</li>)}
+                </ul>
+                {topicLessons.length > 0 ? (
+                  topicLessons.map((lesson) => {
+                    const done = progress.completedLessons.includes(lesson.id);
+                    return (
+                      <Link key={lesson.id} to={`/learn/${category.id}/${lesson.id}`} className="lesson-row">
+                        <span>{done ? '✅' : '▶️'} {lesson.title}</span>
+                        <span className="muted-small">{lesson.minutes} min</span>
+                      </Link>
+                    );
+                  })
+                ) : (
+                  <p className="muted-small">Lesson coming soon.</p>
+                )}
               </div>
-              <button
-                className={done[lesson.id] ? 'btn btn-secondary btn-small' : 'btn btn-primary btn-small'}
-                onClick={() => setDone((prev) => ({ ...prev, [lesson.id]: !prev[lesson.id] }))}
-              >
-                {done[lesson.id] ? '✓ Completed (undo)' : 'Mark complete'}
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
-      )}
+      </div>
     </div>
   );
 }

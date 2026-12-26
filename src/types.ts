@@ -4,39 +4,57 @@ export interface User {
   email: string;
 }
 
+export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
+
+export interface Topic {
+  id: string;
+  title: string;
+  subtopics: string[];
+}
+
 export interface Category {
   id: string;
   title: string;
-  description: string;
   icon: string;
-  lessonCount: number;
-  completed: number;
+  description: string;
+  difficulty: Difficulty;
+  estimatedMinutes: number;
+  topics: Topic[];
+}
+
+export interface KnowledgeCheck {
+  question: string;
+  answer: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
 }
 
 export interface Lesson {
   id: string;
   categoryId: string;
+  topicId: string;
   title: string;
   minutes: number;
-  completed: boolean;
-}
-
-export interface QuizSummary {
-  id: string;
-  title: string;
-  questions: number;
-  bestScore: number | null;
-}
-
-export interface Challenge {
-  title: string;
-  description: string;
-  minutes: number;
-  progress: number;
+  introduction: string;
+  objectives: string[];
+  steps: string[];
+  examples: string[];
+  tips: string[];
+  mistakes: string[];
+  knowledgeCheck: KnowledgeCheck[];
+  quiz: QuizQuestion[];
+  practice: string;
 }
 
 export interface Achievement {
   id: string;
   title: string;
+  description: string;
   earned: boolean;
 }

@@ -7,6 +7,7 @@ import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Learn from './pages/Learn';
 import CategoryDetail from './pages/CategoryDetail';
+import LessonDetail from './pages/LessonDetail';
 import Practice from './pages/Practice';
 import Quiz from './pages/Quiz';
 import DailyChallenges from './pages/DailyChallenges';
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/learn" element={<Learn />} />
           <Route path="/learn/:categoryId" element={<CategoryDetail />} />
+          <Route path="/learn/:categoryId/:lessonId" element={<LessonDetail />} />
           <Route path="/practice" element={<Practice />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/daily-challenges" element={<DailyChallenges />} />
