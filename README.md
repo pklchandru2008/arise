@@ -1,22 +1,49 @@
-# LifeLearn – Recovered Source
+# LifeLearn (arise) – Multi-page React app
 
-## Status
+Stack: React 18 + TypeScript + Vite + React Router. Deployed on Vercel from GitHub.
 
-| Item | Status |
-|---|---|
-| Landing page (`landing/index.html`) | Partial. Hero, lead form and Apps Script connection are done. The other 19 Figma sections are NOT converted yet. |
-| Lead form (name, email, phone) | Done. Submits to Google Sheets through Apps Script. |
-| Google Apps Script (`apps-script/Code.gs`) | Done. Saves to the "Responses" tab. |
-| Student dashboard | DOES NOT EXIST in any file generated so far. |
-| React / TypeScript components | DO NOT EXIST in any file generated so far. |
-| CSS / styling files | Only inline CSS inside `landing/index.html`. No separate stylesheet. |
-| package.json / config files | DO NOT EXIST. No React project has been created. |
-| Assets (images, icons, fonts) | None downloaded. Icons are inline SVG/emoji. Fonts load from Google Fonts. |
-| Login / signup | DOES NOT EXIST. |
-| Learn, Practice, Quiz, Daily Challenges, Progress, Profile, Settings | DO NOT EXIST. |
+## Run locally
 
-## Notes
+    npm install
+    npm run dev          # http://localhost:5173
+    npm run build        # type-check + production build into dist/
 
-- Your GitHub repo `pklchandru2008/arise` contains only `index.html`, which matches `landing/index.html` here.
-- The React/TypeScript/Tailwind project described in the brief was not generated in this conversation and was not found in the repo. If it exists on another machine or account, it has to be pushed or uploaded separately.
-- Apps Script URL in use: set in `landing/index.html` as `SCRIPT_URL`.
+## Routes
+
+| Path | Page | Access |
+|---|---|---|
+| `/` | Home (landing page, lead form) | Public |
+| `/login`, `/signup` | Login and signup (mock) | Public |
+| `/dashboard` | Dashboard | Logged in |
+| `/learn`, `/learn/:categoryId` | Learn categories and lessons | Logged in |
+| `/practice` | Practice activities | Logged in |
+| `/quiz` | Quiz list | Logged in |
+| `/daily-challenges` | Daily challenge | Logged in |
+| `/progress` | Progress and achievements | Logged in |
+| `/profile`, `/settings` | Account and preferences | Logged in |
+
+## Folder structure
+
+    src/
+      App.tsx                 route table
+      main.tsx                entry point (BrowserRouter + AuthProvider)
+      config.ts               Apps Script URL and Cashfree audit link
+      types.ts                shared TypeScript types
+      auth/AuthContext.tsx    MOCK auth. Replace internals with Supabase later.
+      data/mockData.ts        TEMPORARY mock data. Replace with database queries later.
+      lib/leadForm.ts         sends name/email/phone to Google Sheets (Apps Script)
+      components/             Navbar, Footer, Layout, ProtectedRoute, PageHeader, StatCard, ProgressBar, SearchBar, Notice
+      pages/                  one file per page
+      styles/landing.css      original landing page design (unchanged)
+      styles/app.css          app pages, navigation, cards, forms
+    public/legacy-landing.html   copy of your original landing page, kept for reference
+
+## Status of each module
+
+- Done: project structure, routing, navigation, route protection, mock login/signup, landing page, lead form, all page shells with working navigation.
+- Partly done: Learn (categories, search, lesson completion toggle in memory), Dashboard, Progress, Profile, Settings (saved in memory only), Daily Challenges (toggle in memory).
+- Not built yet: quiz questions and scoring, practice activities, saved progress, real authentication, database.
+
+## Deploy
+
+See the step-by-step guide in the message that came with this project, or `DEPLOY.md`.
