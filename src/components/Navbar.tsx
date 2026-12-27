@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext';
 const appLinks = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/learn', label: 'Learn' },
+  { to: '/education', label: 'Education' },
   { to: '/practice', label: 'Practice' },
   { to: '/quiz', label: 'Quiz' },
   { to: '/daily-challenges', label: 'Daily Challenges' },

@@ -15,6 +15,9 @@ import Progress from './pages/Progress';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
+import Education from './pages/Education';
+import TamilLearning from './pages/TamilLearning';
+import KuralDetail from './pages/KuralDetail';
 
 // Route table. Public pages are open; everything under <ProtectedRoute> needs a logged-in user.
 export default function App() {
@@ -38,6 +41,9 @@ export default function App() {
           <Route path="/progress" element={<Progress />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/education/tamil" element={<TamilLearning />} />
+          <Route path="/education/kural/:kuralNumber" element={<KuralDetail />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

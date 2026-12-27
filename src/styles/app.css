@@ -263,3 +263,14 @@
   .lesson-nav .btn { width: 100%; text-align: center; }
   .welcome-banner .btn { width: 100%; text-align: center; }
 }
+
+/* ----- Education and Thirukkural ----- */
+.subject-card { display: flex; flex-direction: column; gap: 10px; }
+.subject-card .btn { margin-top: auto; }
+.kural-daily { border-left: 5px solid var(--peach); display: flex; flex-direction: column; gap: 12px; }
+.kural-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kural-tamil { font-family: 'Noto Sans Tamil', 'Latha', sans-serif; font-size: 22px; line-height: 2; color: var(--ink); white-space: pre-line; }
+.kural-tamil-small { font-family: 'Noto Sans Tamil', 'Latha', sans-serif; font-size: 16px; line-height: 1.8; color: var(--ink); white-space: pre-line; margin: 6px 0; }
+.kural-english { font-size: 16px; line-height: 1.7; color: var(--body); font-style: italic; }
+.kural-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.kural-list-item { display: flex; flex-direction: column; gap: 4px; }

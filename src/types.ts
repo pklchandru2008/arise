@@ -58,3 +58,21 @@ export interface Achievement {
   description: string;
   earned: boolean;
 }
+
+export interface KuralWordMeaning {
+  word: string;
+  meaning: string;
+}
+
+export interface Kural {
+  number: number;          // 1 to 1330
+  chapterNumber: number;   // 1 to 133
+  chapterName: string;     // Tamil chapter name
+  section: string;         // அறத்துப்பால், பொருட்பால் or காமத்துப்பால்
+  tamil: string;           // the two lines of the Kural, separated by a newline
+  english: string;
+  wordMeanings?: KuralWordMeaning[];
+  simpleTamil?: string;
+  usage?: string;
+  example?: string;
+}

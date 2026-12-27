@@ -10,6 +10,8 @@ export interface ProgressData {
   bestScores: Record<string, number>; // lesson id -> best quiz score (0-100)
   activityDates: string[];      // "YYYY-MM-DD" days with any real activity (used for streaks)
   challengeDates: string[];     // "YYYY-MM-DD" days the daily challenge was passed
+  kuralReadIds: string[];       // Kural numbers the user has read (daily or extra)
+  kuralDailyDates: string[];    // "YYYY-MM-DD" days the daily Kural was read (earns XP and the reading streak)
 }
 
 export const emptyProgress: ProgressData = {
@@ -19,6 +21,8 @@ export const emptyProgress: ProgressData = {
   bestScores: {},
   activityDates: [],
   challengeDates: [],
+  kuralReadIds: [],
+  kuralDailyDates: [],
 };
 
 const storageKey = (userId: string) => `lifelearn-progress:${userId}`;

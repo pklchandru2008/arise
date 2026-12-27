@@ -22,6 +22,9 @@ export interface Stats {
   earnedAchievements: number;
   categoryProgress: Record<string, CategoryProgress>;
   quizzesAttempted: number;
+  kuralsRead: number;
+  kuralDailyStreak: number;
+  kuralReadToday: boolean;
 }
 
 /** Local date as "YYYY-MM-DD". */
@@ -101,6 +104,10 @@ export function computeStats(
   const anyPerfect = Object.values(p.bestScores).some((s) => s === 100);
   const anyCategoryFinished = Object.values(categoryProgress).some((c) => c.total > 0 && c.completed === c.total);
 
+  const kuralsRead = p.kuralReadIds.length;
+  const kuralDailyStreak = computeStreak(p.kuralDailyDates, today);
+  const kuralReadToday = p.kuralDailyDates.includes(today);
+
   const achievements: Achievement[] = [
     { id: 'first-lesson', title: 'First Lesson', description: 'Complete your first lesson.', earned: completedLessons >= 1 },
     { id: 'first-quiz', title: 'Quiz Starter', description: 'Submit a quiz.', earned: quizzesAttempted >= 1 },
@@ -110,6 +117,8 @@ export function computeStats(
     { id: 'streak-3', title: '3-Day Streak', description: 'Learn on three days in a row.', earned: streak >= 3 },
     { id: 'category-finisher', title: 'Category Finisher', description: 'Complete every lesson in a category.', earned: anyCategoryFinished },
     { id: 'score-50', title: 'Skill Builder', description: 'Reach a Life Skills Score of 50.', earned: lifeSkillsScore >= 50 },
+    { id: 'first-kural', title: 'Thirukkural Reader', description: 'Read your first Kural.', earned: kuralsRead >= 1 },
+    { id: 'kural-streak-7', title: '7-Day Kural Streak', description: 'Read the daily Kural 7 days in a row.', earned: kuralDailyStreak >= 7 },
   ];
 
   return {
@@ -126,5 +135,8 @@ export function computeStats(
     earnedAchievements: achievements.filter((a) => a.earned).length,
     categoryProgress,
     quizzesAttempted,
+    kuralsRead,
+    kuralDailyStreak,
+    kuralReadToday,
   };
 }
