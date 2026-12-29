@@ -75,4 +75,5 @@ export interface Kural {
   simpleTamil?: string;
   usage?: string;
   example?: string;
+  verified?: boolean;      // false until the Tamil text is checked against a verified source
 }

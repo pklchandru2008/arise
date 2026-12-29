@@ -43,6 +43,10 @@ export default function KuralDetail() {
 
       {message && <Notice type={message.type}>{message.text}</Notice>}
 
+      {kural.verified === false && (
+        <Notice type="info">Draft text. The Tamil wording and explanations are not yet checked against a verified source.</Notice>
+      )}
+
       <section className="lesson-section">
         <h2>Thirukkural</h2>
         <p className="kural-tamil">{kural.tamil}</p>

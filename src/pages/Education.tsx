@@ -21,7 +21,7 @@ export default function Education() {
           <ProgressBar value={kuralPercent} label="Thirukkural read" />
           <p className="muted-small">
             {kurals.length > 0
-              ? `${stats.kuralsRead} of ${kurals.length} Kurals read`
+              ? `${stats.kuralsRead} read · ${kurals.length} of ${KURAL_COUNT} Kurals loaded`
               : `Thirukkural text not loaded yet (0 of ${KURAL_COUNT})`}
           </p>
           <Link to="/education/tamil" className="btn btn-primary btn-block">Continue Learning</Link>

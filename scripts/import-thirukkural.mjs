@@ -1,17 +1,17 @@
-// Usage: npm run import:kural
-// Reads data/thirukkural.json, checks it, and writes src/content/thirukkural/kurals.ts.
-// Expected file format: a JSON array of exactly 1330 objects, in order:
-// { "number": 1, "chapterNumber": 1, "chapterName": "...", "section": "...",
-//   "tamil": "line one\nline two", "english": "...",
-//   "wordMeanings": [{ "word": "...", "meaning": "..." }],   (optional)
-//   "simpleTamil": "...", "usage": "...", "example": "..." }   (optional)
+// Usage:
+//   npm run import:kural            requires all 1330 Kurals (full import)
+//   npm run import:kural:partial    allows fewer Kurals, for drafts (order and chapter numbers still checked)
+// Reads data/thirukkural.json and writes src/content/thirukkural/kurals.ts.
+// Each entry: number, chapterNumber, chapterName, section, tamil, english,
+// and optional wordMeanings, simpleTamil, usage, example, verified.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SOURCE = 'data/thirukkural.json';
 const OUTPUT = 'src/content/thirukkural/kurals.ts';
+const PARTIAL = process.argv.includes('--partial');
 
 if (!existsSync(SOURCE)) {
-  console.error(`Missing ${SOURCE}. Add the verified Thirukkural file first.`);
+  console.error(`Missing ${SOURCE}.`);
   process.exit(1);
 }
 
@@ -21,8 +21,8 @@ const errors = [];
 if (!Array.isArray(kurals)) {
   errors.push('The file must contain a JSON array.');
 } else {
-  if (kurals.length !== 1330) {
-    errors.push(`Expected 1330 Kurals, found ${kurals.length}.`);
+  if (!PARTIAL && kurals.length !== 1330) {
+    errors.push(`Full import needs 1330 Kurals, found ${kurals.length}. Use npm run import:kural:partial for a draft.`);
   }
   kurals.forEach((k, i) => {
     const position = i + 1;
@@ -50,4 +50,4 @@ writeFileSync(
     `import type { Kural } from '../../types';\n\n` +
     `export const kurals: Kural[] = ${JSON.stringify(kurals, null, 2)};\n`,
 );
-console.log(`Wrote ${kurals.length} Kurals to ${OUTPUT}`);
+console.log(`Wrote ${kurals.length} Kurals to ${OUTPUT}${PARTIAL ? ' (partial draft)' : ''}`);
